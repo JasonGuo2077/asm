@@ -151,7 +151,7 @@ export function formatAuditReport(report: AuditReport): string {
   }
 
   lines.push(
-    ansi.dim(`  Run ${ansi.bold("asm audit -y")} to auto-remove duplicates`),
+    ansi.dim(`  Run ${ansi.bold("xpasm audit -y")} to auto-remove duplicates`),
   );
   lines.push("");
   return lines.join("\n");

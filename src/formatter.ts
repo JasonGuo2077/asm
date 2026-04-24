@@ -204,7 +204,7 @@ function groupSkills(skills: SkillInfo[]): GroupedSkill[] {
 }
 
 /**
- * Threshold above which `asm list` automatically prepends a compact summary
+ * Threshold above which `xpasm list` automatically prepends a compact summary
  * section before the full table. Chosen so that installations with "many"
  * skills (issue #192) surface a scannable overview, while small inventories
  * keep the existing output verbatim (regression safety for formatter tests).
@@ -215,14 +215,14 @@ export const LARGE_LIST_THRESHOLD = 50;
  * Build a compact, human-scannable summary of a skill list.
  *
  * Used in two places:
- *   1. `asm list --summary` — prints the summary alone, no table.
- *   2. `asm list` when the result set exceeds LARGE_LIST_THRESHOLD — the
+ *   1. `xpasm list --summary` — prints the summary alone, no table.
+ *   2. `xpasm list` when the result set exceeds LARGE_LIST_THRESHOLD — the
  *      summary is prepended above the full grouped table so users can see
  *      the shape of their inventory at a glance.
  *
  * The summary includes total counts, top tools, top scopes, and top efforts
  * (up to `topN` entries per category). A trailing hint suggests refining
- * commands like `asm list -p <tool>` or `asm search <query>`.
+ * commands like `xpasm list -p <tool>` or `xpasm search <query>`.
  */
 export function formatListSummary(
   skills: SkillInfo[],
@@ -305,7 +305,7 @@ export function formatListSummary(
   if (showHint) {
     lines.push("");
     const hint =
-      "Tip: refine with `asm list -p <tool>`, `asm search <query>`, or `asm list --compact`";
+      "Tip: refine with `xpasm list -p <tool>`, `xpasm search <query>`, or `xpasm list --compact`";
     lines.push(useColor() ? ansi.dim(hint) : hint);
   }
 
@@ -361,7 +361,7 @@ export function formatCompactTable(skills: SkillInfo[]): string {
   return lines.join("\n");
 }
 
-/** Supported group-by axes for `asm list --group-by <axis>`. */
+/** Supported group-by axes for `xpasm list --group-by <axis>`. */
 export type GroupByAxis = "tool" | "scope" | "effort";
 
 /**
@@ -559,7 +559,7 @@ export function formatSearchResults(
   query: string,
 ): string {
   if (skills.length === 0) {
-    return `No skills matching "${query}". Try ${ansi.bold("asm list")} to see all skills.`;
+    return `No skills matching "${query}". Try ${ansi.bold("xpasm list")} to see all skills.`;
   }
 
   const grouped = groupSkills(skills);
@@ -662,7 +662,7 @@ export function formatAvailableSearchResults(
   for (const result of results) {
     // Install command hint
     lines.push(
-      `  ${ansi.dim("To install:")} ${ansi.green(`asm install ${result.installUrl}`)}`,
+      `  ${ansi.dim("To install:")} ${ansi.green(`xpasm install ${result.installUrl}`)}`,
     );
     // Skill name + version + verified badge + repo
     const verifiedTag = result.verified ? ansi.blue(" [verified]") : "";
@@ -804,11 +804,11 @@ export async function formatSkillDetail(skill: SkillInfo): Promise<string> {
     lines.push(
       useColor()
         ? ansi.dim(
-            "  Not available — run `asm eval " +
+            "  Not available — run `xpasm eval " +
               skill.path +
               "` to generate one.",
           )
-        : "  Not available — run `asm eval " +
+        : "  Not available — run `xpasm eval " +
             skill.path +
             "` to generate one.",
     );
@@ -828,7 +828,7 @@ export async function formatSkillDetail(skill: SkillInfo): Promise<string> {
 }
 
 /**
- * Color an `asm eval` overall score (0..100) by quality tier.
+ * Color an `xpasm eval` overall score (0..100) by quality tier.
  *   90+ green, 80+ cyan, 65+ yellow, else red.
  */
 export function colorEvalScore(score: number): string {
@@ -937,9 +937,9 @@ export async function formatSkillInspect(skills: SkillInfo[]): Promise<string> {
     lines.push(
       useColor()
         ? ansi.dim(
-            `    Not available — run \`asm eval ${ref.path}\` to generate one.`,
+            `    Not available — run \`xpasm eval ${ref.path}\` to generate one.`,
           )
-        : `    Not available — run \`asm eval ${ref.path}\` to generate one.`,
+        : `    Not available — run \`xpasm eval ${ref.path}\` to generate one.`,
     );
   }
 

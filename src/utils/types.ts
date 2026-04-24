@@ -194,12 +194,21 @@ export interface AuditReport {
 
 // ─── Config Types ───────────────────────────────────────────────────────────
 
+/**
+ * How skills are distributed to a provider when installing to "all" providers.
+ * - "symlink" (default): create a relative symlink pointing to the primary install.
+ * - "copy": perform a full recursive copy (for tools that cannot follow symlinks, e.g. Kiro).
+ */
+export type InstallStrategy = "symlink" | "copy";
+
 export interface ProviderConfig {
   name: string;
   label: string;
   global: string;
   project: string;
   enabled: boolean;
+  /** Distribution strategy when this provider is a secondary target. Defaults to "symlink". */
+  installStrategy?: InstallStrategy;
 }
 
 export interface CustomPathConfig {

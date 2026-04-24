@@ -24,7 +24,7 @@ try {
   const fs = require("fs");
   const path = require("path");
 
-  const BIN = "asm";
+  const BIN = "xpasm";
   const DELIM = path.delimiter;
   const pathEnv = process.env.PATH || "";
 
@@ -62,7 +62,7 @@ try {
 
   const [resolved, ...shadowed] = hits;
   process.stderr.write(
-    `\n[agent-skill-manager] Warning: ${hits.length} \`asm\` binaries on PATH — the fresh install may be shadowed.\n`,
+    `\n[xp-agent-skill-manager] Warning: ${hits.length} \`xpasm\` binaries on PATH — the fresh install may be shadowed.\n`,
   );
   process.stderr.write(`  resolved: ${resolved.path}\n`);
   for (const other of shadowed) {

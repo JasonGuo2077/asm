@@ -1,11 +1,10 @@
 {
-  "name": "agent-skill-manager",
-  "version": "2.3.0",
+  "name": "xp-agent-skill-manager",
+  "version": "2.3.300",
   "description": "Interactive TUI for managing installed skills for AI coding agents (Claude Code, Codex, OpenClaw, and more)",
   "type": "module",
   "bin": {
-    "agent-skill-manager": "dist/agent-skill-manager.js",
-    "asm": "dist/agent-skill-manager.js"
+    "xpasm": "dist/agent-skill-manager.js"
   },
   "scripts": {
     "start": "tsx src/index.tsx",

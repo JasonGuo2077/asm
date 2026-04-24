@@ -604,7 +604,7 @@ export async function executeInstallAllProviders(
   // Step 1: Install to the "agents" provider as primary (the canonical location)
   const primaryResult = await executeInstall(plan);
 
-  // Step 2: Create symlinks in all other enabled providers
+  // Step 2: Distribute to all other enabled providers (symlink or copy)
   for (const provider of allProviders) {
     if (provider.name === plan.providerName) continue; // skip primary
 
@@ -616,25 +616,42 @@ export async function executeInstallAllProviders(
     // Ensure parent directory exists
     await mkdir(providerDir, { recursive: true });
 
-    // Remove existing symlink, or warn and skip if it's a real directory
-    try {
-      const stats = await lstat(targetPath);
-      if (stats.isSymbolicLink()) {
-        await rm(targetPath);
-      } else {
-        debug(
-          `install: skipping ${targetPath} — existing non-symlink directory`,
-        );
-        continue;
-      }
-    } catch {
-      // doesn't exist — fine
-    }
+    const strategy = provider.installStrategy || "symlink";
 
-    // Create relative symlink pointing to the primary install location
-    const relTarget = relative(providerDir, plan.targetDir);
-    await symlink(relTarget, targetPath, "dir");
-    debug(`install: symlinked ${targetPath} -> ${relTarget}`);
+    if (strategy === "copy") {
+      // Hard copy: remove existing and copy fresh from primary install
+      try {
+        const stats = await lstat(targetPath);
+        if (stats.isSymbolicLink() || stats.isDirectory()) {
+          await rm(targetPath, { recursive: true, force: true });
+        }
+      } catch {
+        // doesn't exist — fine
+      }
+
+      await cp(plan.targetDir, targetPath, { recursive: true });
+      debug(`install: copied ${plan.targetDir} -> ${targetPath}`);
+    } else {
+      // Symlink (default): remove existing symlink, or warn and skip if it's a real directory
+      try {
+        const stats = await lstat(targetPath);
+        if (stats.isSymbolicLink()) {
+          await rm(targetPath);
+        } else {
+          debug(
+            `install: skipping ${targetPath} — existing non-symlink directory`,
+          );
+          continue;
+        }
+      } catch {
+        // doesn't exist — fine
+      }
+
+      // Create relative symlink pointing to the primary install location
+      const relTarget = relative(providerDir, plan.targetDir);
+      await symlink(relTarget, targetPath, "dir");
+      debug(`install: symlinked ${targetPath} -> ${relTarget}`);
+    }
   }
 
   // Update result to indicate all-providers install

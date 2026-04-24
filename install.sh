@@ -2,17 +2,15 @@
 set -euo pipefail
 
 # ============================================================================
-# agent-skill-manager Installer
-# The universal skill manager for AI coding agents.
+# xp-agent-skill-manager Installer
+# The universal skill manager for AI coding agents (fork with Kiro support).
 #
 # Usage:
-#   curl -sSL https://raw.githubusercontent.com/luongnv89/agent-skill-manager/main/install.sh | bash
-#   wget -qO- https://raw.githubusercontent.com/luongnv89/agent-skill-manager/main/install.sh | bash
+#   curl -sSL https://raw.githubusercontent.com/<your-org>/xp-agent-skill-manager/main/install.sh | bash
+#   wget -qO- https://raw.githubusercontent.com/<your-org>/xp-agent-skill-manager/main/install.sh | bash
 # ============================================================================
 
-TOOL_NAME="agent-skill-manager"
-REPO_OWNER="luongnv89"
-REPO_NAME="agent-skill-manager"
+TOOL_NAME="xp-agent-skill-manager"
 BUN_MIN_VERSION="1.0.0"
 
 # --- Color Output ---
@@ -115,39 +113,11 @@ ensure_bun_in_path() {
     fi
 }
 
-# --- Install agent-skill-manager ---
-install_asm() {
+# --- Install xp-agent-skill-manager ---
+install_xpasm() {
     info "Installing $TOOL_NAME globally via Bun..."
     bun install -g "$TOOL_NAME"
     ok "$TOOL_NAME installed globally"
-}
-
-# --- Create command aliases ---
-create_aliases() {
-    local bun_bin="${BUN_INSTALL:-$HOME/.bun}/bin"
-    local bin_target=""
-
-    # Find the actual installed binary (could be skill-manager or agent-skill-manager)
-    for name in skill-manager agent-skill-manager; do
-        if [ -f "$bun_bin/$name" ] || [ -L "$bun_bin/$name" ]; then
-            bin_target="$bun_bin/$name"
-            break
-        fi
-    done
-
-    if [ -z "$bin_target" ]; then
-        warn "Could not find installed binary in $bun_bin"
-        return 1
-    fi
-
-    # Create symlinks for all expected command names
-    for alias_name in agent-skill-manager asm; do
-        local alias_path="$bun_bin/$alias_name"
-        if [ ! -f "$alias_path" ] && [ ! -L "$alias_path" ]; then
-            ln -s "$bin_target" "$alias_path"
-            ok "Created alias: $alias_name"
-        fi
-    done
 }
 
 # --- Verification ---
@@ -155,7 +125,7 @@ verify_installation() {
     info "Verifying installation..."
     local found=false
 
-    for cmd in agent-skill-manager asm skill-manager; do
+    for cmd in xpasm; do
         if command -v "$cmd" &>/dev/null; then
             ok "$cmd is available"
             found=true
@@ -175,9 +145,7 @@ verify_installation() {
 }
 
 # --- PATH shadowing detection ---
-# Warns when multiple `asm` binaries live on different PATH entries (e.g. one
-# from `npm install -g` and one from `bun add -g`). The first match in PATH
-# wins, so an older install can silently outrun a fresh one.
+# Warns when multiple `xpasm` binaries live on different PATH entries.
 detect_path_shadowing() {
     local IFS=':'
     local -a hits=()
@@ -186,7 +154,7 @@ detect_path_shadowing() {
 
     for dir in $PATH; do
         [ -z "$dir" ] && continue
-        candidate="$dir/asm"
+        candidate="$dir/xpasm"
         [ -x "$candidate" ] || continue
         real="$(realpath "$candidate" 2>/dev/null || readlink -f "$candidate" 2>/dev/null || echo "$candidate")"
         already=false
@@ -204,7 +172,7 @@ detect_path_shadowing() {
 
     if [ "${#hits[@]}" -gt 1 ]; then
         echo ""
-        warn "Detected ${#hits[@]} \`asm\` binaries on PATH — newer install may be shadowed:"
+        warn "Detected ${#hits[@]} \`xpasm\` binaries on PATH — newer install may be shadowed:"
         warn "  resolved: ${hits[0]}"
         local i=1
         while [ $i -lt ${#hits[@]} ]; do
@@ -212,8 +180,8 @@ detect_path_shadowing() {
             i=$((i + 1))
         done
         warn "Pick one package manager (npm OR bun) and remove the other:"
-        warn "  npm uninstall -g agent-skill-manager"
-        warn "  bun remove -g agent-skill-manager"
+        warn "  npm uninstall -g xp-agent-skill-manager"
+        warn "  bun remove -g xp-agent-skill-manager"
     fi
 }
 
@@ -240,15 +208,11 @@ main() {
     # Step 2: Ensure Bun global bin is in PATH
     ensure_bun_in_path
 
-    # Step 3: Install agent-skill-manager
-    install_asm
+    # Step 3: Install xp-agent-skill-manager
+    install_xpasm
     echo ""
 
-    # Step 4: Create aliases (agent-skill-manager, asm)
-    create_aliases
-    echo ""
-
-    # Step 5: Verify
+    # Step 4: Verify
     if verify_installation; then
         echo ""
         info "============================================"
@@ -256,14 +220,13 @@ main() {
         info "============================================"
         echo ""
         info "Get started:"
-        info "  asm                    # Launch interactive TUI (shorthand)"
-        info "  agent-skill-manager    # Launch interactive TUI"
-        info "  asm --help             # Show help"
+        info "  xpasm            # Launch interactive TUI"
+        info "  xpasm --help     # Show help"
         echo ""
     else
         echo ""
         warn "Installation finished but verification had warnings."
-        warn "Try restarting your terminal, then run: agent-skill-manager"
+        warn "Try restarting your terminal, then run: xpasm"
         echo ""
     fi
 }
