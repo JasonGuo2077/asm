@@ -141,7 +141,7 @@ export function formatStatsReport(report: StatsReport): string {
     lines.push(
       `    ${ansi.yellow(`${report.duplicateGroups} group(s), ${report.duplicateInstances} total instance(s)`)}`,
     );
-    lines.push(ansi.dim(`    Run ${ansi.bold("asm audit")} to review`));
+    lines.push(ansi.dim(`    Run ${ansi.bold("xpasm audit")} to review`));
   } else {
     lines.push(`    ${ansi.green("None")}`);
   }

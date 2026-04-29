@@ -231,42 +231,42 @@ interface ParsedArgs {
     machine: boolean;
     noCache: boolean;
     fix: boolean;
-    /** `asm list --compact` — one-line-per-skill dense view (issue #192). */
+    /** `xpasm list --compact` — one-line-per-skill dense view (issue #192). */
     compact: boolean;
     /**
-     * `asm list --summary` — print only the compact summary (counts by
+     * `xpasm list --summary` — print only the compact summary (counts by
      * tool/scope/effort), no full table (issue #192).
      */
     summary: boolean;
-    /** `asm list --group-by <tool|scope|effort>` axis (issue #192). */
+    /** `xpasm list --group-by <tool|scope|effort>` axis (issue #192). */
     groupBy: "tool" | "scope" | "effort" | null;
     /**
-     * `asm list --limit <N>` — cap rendered rows; 0 or negative means no
+     * `xpasm list --limit <N>` — cap rendered rows; 0 or negative means no
      * limit. When truncated, the formatter prints a "… N more not shown"
      * hint (issue #192).
      */
     limit: number;
     /**
-     * `asm eval --concurrency <N>` — cap parallel per-skill evaluations in
+     * `xpasm eval --concurrency <N>` — cap parallel per-skill evaluations in
      * batch mode (issue #194). 0 = use the default (4).
      */
     concurrency: number;
     /**
-     * `asm eval --keep` — preserve the temp dir used for remote clones so
+     * `xpasm eval --keep` — preserve the temp dir used for remote clones so
      * users can inspect what was fetched (issue #193).
      */
     keep: boolean;
-    /** `asm bundle modify --add <installUrl>` — skill install URL to add (issue #204). */
+    /** `xpasm bundle modify --add <installUrl>` — skill install URL to add (issue #204). */
     add: string | null;
-    /** `asm bundle modify --remove <skillName>` — skill name to remove (issue #204). */
+    /** `xpasm bundle modify --remove <skillName>` — skill name to remove (issue #204). */
     remove: string | null;
-    /** `asm bundle modify --description <desc>` — new description for bundle (issue #204). */
+    /** `xpasm bundle modify --description <desc>` — new description for bundle (issue #204). */
     description: string | null;
-    /** `asm bundle modify --author <author>` — new author for bundle (issue #204). */
+    /** `xpasm bundle modify --author <author>` — new author for bundle (issue #204). */
     author: string | null;
-    /** `asm bundle modify --tags <tag,...>` — comma-separated tags for bundle (issue #204). */
+    /** `xpasm bundle modify --tags <tag,...>` — comma-separated tags for bundle (issue #204). */
     tags: string | null;
-    /** `asm bundle list --predefined` — show pre-defined bundles shipped with ASM (issue #206). */
+    /** `xpasm bundle list --predefined` — show pre-defined bundles shipped with ASM (issue #206). */
     predefined: boolean;
   };
 }
@@ -462,7 +462,7 @@ export function parseArgs(argv: string[]): ParsedArgs {
       result.flags.predefined = true;
     } else if (arg.startsWith("-")) {
       error(`Unknown option: ${arg}`);
-      console.error(`Run "asm --help" for usage.`);
+      console.error(`Run "xpasm --help" for usage.`);
       process.exit(2);
     } else {
       // Positional: first is command, second is subcommand, rest are positional args
@@ -490,13 +490,13 @@ function error(msg: string) {
 // ─── Help text ──────────────────────────────────────────────────────────────
 
 function printMainHelp() {
-  console.log(`${ansi.blueBold("agent-skill-manager")} (${ansi.bold("asm")}) ${VERSION_STRING}
+  console.log(`${ansi.blueBold("xp-agent-skill-manager")} (${ansi.bold("xpasm")}) ${VERSION_STRING}
 
 Interactive TUI and CLI for managing installed skills for AI coding agents.
 
 ${ansi.bold("Usage:")}
-  asm                        Launch interactive TUI
-  asm <command> [options]     Run a CLI command
+  xpasm                        Launch interactive TUI
+  xpasm <command> [options]     Run a CLI command
 
 ${ansi.bold("Commands:")}
   list                   List all discovered skills
@@ -539,7 +539,7 @@ ${ansi.bold("Global Options:")}
 }
 
 function printListHelp() {
-  console.log(`${ansi.bold("Usage:")} asm list [options]
+  console.log(`${ansi.bold("Usage:")} xpasm list [options]
 
 List all discovered skills. By default, skills installed across multiple
 tools are grouped into a single row with tool badges. When more than
@@ -561,23 +561,23 @@ ${ansi.bold("Options:")}
   -V, --verbose        Show debug output
 
 ${ansi.bold("Examples:")}
-  asm list                          ${ansi.dim("List all skills (grouped)")}
-  asm list --flat                   ${ansi.dim("One row per tool instance")}
-  asm list --compact                ${ansi.dim("One line per skill (dense)")}
-  asm list --summary                ${ansi.dim("Counts by tool/scope/effort only")}
-  asm list --group-by tool          ${ansi.dim("Group rows under tool headers")}
-  asm list --group-by scope         ${ansi.dim("Group rows under scope headers")}
-  asm list --group-by effort        ${ansi.dim("Group rows under effort headers")}
-  asm list --limit 20               ${ansi.dim("Show first 20 rows only")}
-  asm list -p claude                ${ansi.dim("Only Claude Code skills")}
-  asm list -s project               ${ansi.dim("Only project-scoped skills")}
-  asm list --sort version           ${ansi.dim("Sort by version")}
-  asm list --json                   ${ansi.dim("Output as JSON")}
-  asm list --machine                ${ansi.dim("Machine-readable v1 envelope output")}`);
+  xpasm list                          ${ansi.dim("List all skills (grouped)")}
+  xpasm list --flat                   ${ansi.dim("One row per tool instance")}
+  xpasm list --compact                ${ansi.dim("One line per skill (dense)")}
+  xpasm list --summary                ${ansi.dim("Counts by tool/scope/effort only")}
+  xpasm list --group-by tool          ${ansi.dim("Group rows under tool headers")}
+  xpasm list --group-by scope         ${ansi.dim("Group rows under scope headers")}
+  xpasm list --group-by effort        ${ansi.dim("Group rows under effort headers")}
+  xpasm list --limit 20               ${ansi.dim("Show first 20 rows only")}
+  xpasm list -p claude                ${ansi.dim("Only Claude Code skills")}
+  xpasm list -s project               ${ansi.dim("Only project-scoped skills")}
+  xpasm list --sort version           ${ansi.dim("Sort by version")}
+  xpasm list --json                   ${ansi.dim("Output as JSON")}
+  xpasm list --machine                ${ansi.dim("Machine-readable v1 envelope output")}`);
 }
 
 function printSearchHelp() {
-  console.log(`${ansi.bold("Usage:")} asm search <query> [options]
+  console.log(`${ansi.bold("Usage:")} xpasm search <query> [options]
 
 Search both installed skills and the skill index. Results show installation
 status and include copy-paste install commands for available skills.
@@ -595,16 +595,16 @@ ${ansi.bold("Options:")}
   -V, --verbose        Show debug output
 
 ${ansi.bold("Examples:")}
-  asm search code                   ${ansi.dim("Search installed and available skills")}
-  asm search review -p claude       ${ansi.dim("Search within Claude Code only")}
-  asm search "test" --installed     ${ansi.dim("Search installed skills only")}
-  asm search "test" --available     ${ansi.dim("Search available skills only")}
-  asm search openspec --json        ${ansi.dim("Output matches as JSON")}
-  asm search openspec --machine     ${ansi.dim("Machine-readable v1 envelope output")}`);
+  xpasm search code                   ${ansi.dim("Search installed and available skills")}
+  xpasm search review -p claude       ${ansi.dim("Search within Claude Code only")}
+  xpasm search "test" --installed     ${ansi.dim("Search installed skills only")}
+  xpasm search "test" --available     ${ansi.dim("Search available skills only")}
+  xpasm search openspec --json        ${ansi.dim("Output matches as JSON")}
+  xpasm search openspec --machine     ${ansi.dim("Machine-readable v1 envelope output")}`);
 }
 
 function printInspectHelp() {
-  console.log(`${ansi.bold("Usage:")} asm inspect <skill-name> [options]
+  console.log(`${ansi.bold("Usage:")} xpasm inspect <skill-name> [options]
 
 Show detailed information for a skill. The <skill-name> is the directory name.
 Shows version, description, file count, and all provider installations.
@@ -616,13 +616,13 @@ ${ansi.bold("Options:")}
   -V, --verbose      Show debug output
 
 ${ansi.bold("Examples:")}
-  asm inspect code-review           ${ansi.dim("Show details for code-review")}
-  asm inspect code-review --json    ${ansi.dim("Output as JSON")}
-  asm inspect code-review -s global ${ansi.dim("Global installations only")}`);
+  xpasm inspect code-review           ${ansi.dim("Show details for code-review")}
+  xpasm inspect code-review --json    ${ansi.dim("Output as JSON")}
+  xpasm inspect code-review -s global ${ansi.dim("Global installations only")}`);
 }
 
 function printUninstallHelp() {
-  console.log(`${ansi.bold("Usage:")} asm uninstall <skill-name> [options]
+  console.log(`${ansi.bold("Usage:")} xpasm uninstall <skill-name> [options]
 
 Remove a skill and its associated rule files. Shows a removal plan
 before proceeding and asks for confirmation.
@@ -634,13 +634,13 @@ ${ansi.bold("Options:")}
   -V, --verbose      Show debug output
 
 ${ansi.bold("Examples:")}
-  asm uninstall code-review         ${ansi.dim("Remove with confirmation")}
-  asm uninstall code-review -y      ${ansi.dim("Remove without confirmation")}
-  asm uninstall code-review -s project  ${ansi.dim("Remove project copy only")}`);
+  xpasm uninstall code-review         ${ansi.dim("Remove with confirmation")}
+  xpasm uninstall code-review -y      ${ansi.dim("Remove without confirmation")}
+  xpasm uninstall code-review -s project  ${ansi.dim("Remove project copy only")}`);
 }
 
 function printAuditHelp() {
-  console.log(`${ansi.bold("Usage:")} asm audit [subcommand] [options]
+  console.log(`${ansi.bold("Usage:")} xpasm audit [subcommand] [options]
 
 Detect duplicate skills or run security audits on installed/remote skills.
 
@@ -657,20 +657,20 @@ ${ansi.bold("Options:")}
   -V, --verbose      Show debug output
 
 ${ansi.bold("Examples:")}
-  asm audit                                    ${ansi.dim("Find duplicates")}
-  asm audit -y                                 ${ansi.dim("Auto-remove duplicates")}
-  asm audit --json                             ${ansi.dim("Output as JSON")}
-  asm audit security code-review               ${ansi.dim("Audit an installed skill")}
-  asm audit security github:user/repo          ${ansi.dim("Audit a remote skill before installing")}
-  asm audit security --all                     ${ansi.dim("Audit all installed skills")}
-  asm audit security code-review --json        ${ansi.dim("Output audit as JSON")}
-  asm audit security code-review --machine     ${ansi.dim("Machine-readable v1 envelope output")}
-  asm audit security https://github.com/user/skills/tree/main/skills/agent-config
+  xpasm audit                                    ${ansi.dim("Find duplicates")}
+  xpasm audit -y                                 ${ansi.dim("Auto-remove duplicates")}
+  xpasm audit --json                             ${ansi.dim("Output as JSON")}
+  xpasm audit security code-review               ${ansi.dim("Audit an installed skill")}
+  xpasm audit security github:user/repo          ${ansi.dim("Audit a remote skill before installing")}
+  xpasm audit security --all                     ${ansi.dim("Audit all installed skills")}
+  xpasm audit security code-review --json        ${ansi.dim("Output audit as JSON")}
+  xpasm audit security code-review --machine     ${ansi.dim("Machine-readable v1 envelope output")}
+  xpasm audit security https://github.com/user/skills/tree/main/skills/agent-config
                                                ${ansi.dim("Audit a skill from a subfolder URL")}`);
 }
 
 function printPublishHelp() {
-  console.log(`${ansi.bold("Usage:")} asm publish [path] [options]
+  console.log(`${ansi.bold("Usage:")} xpasm publish [path] [options]
 
 Validate a skill, run a security audit, generate a registry manifest,
 and open a PR against the asm-registry.
@@ -688,16 +688,16 @@ ${ansi.bold("Options:")}
   -V, --verbose        Show debug output
 
 ${ansi.bold("Examples:")}
-  asm publish                       ${ansi.dim("Publish skill in current directory")}
-  asm publish ./my-skill            ${ansi.dim("Publish skill at the given path")}
-  asm publish --dry-run             ${ansi.dim("Preview manifest without side effects")}
-  asm publish --force               ${ansi.dim("Override warning-level security findings")}
-  asm publish --json                ${ansi.dim("Output as JSON")}
-  asm publish --machine             ${ansi.dim("Machine-readable v1 envelope output")}`);
+  xpasm publish                       ${ansi.dim("Publish skill in current directory")}
+  xpasm publish ./my-skill            ${ansi.dim("Publish skill at the given path")}
+  xpasm publish --dry-run             ${ansi.dim("Preview manifest without side effects")}
+  xpasm publish --force               ${ansi.dim("Override warning-level security findings")}
+  xpasm publish --json                ${ansi.dim("Output as JSON")}
+  xpasm publish --machine             ${ansi.dim("Machine-readable v1 envelope output")}`);
 }
 
 function printOutdatedHelp() {
-  console.log(`${ansi.bold("Usage:")} asm outdated [options]
+  console.log(`${ansi.bold("Usage:")} xpasm outdated [options]
 
 Show which installed skills have newer versions available.
 
@@ -708,13 +708,13 @@ ${ansi.bold("Options:")}
   -V, --verbose        Show debug output
 
 ${ansi.bold("Examples:")}
-  asm outdated                       ${ansi.dim("Show outdated skills")}
-  asm outdated --json                ${ansi.dim("Output as JSON")}
-  asm outdated --machine             ${ansi.dim("Machine-readable output")}`);
+  xpasm outdated                       ${ansi.dim("Show outdated skills")}
+  xpasm outdated --json                ${ansi.dim("Output as JSON")}
+  xpasm outdated --machine             ${ansi.dim("Machine-readable output")}`);
 }
 
 function printUpdateHelp() {
-  console.log(`${ansi.bold("Usage:")} asm update [name...] [options]
+  console.log(`${ansi.bold("Usage:")} xpasm update [name...] [options]
 
 Update outdated skills to their latest version with security re-audit.
 
@@ -729,14 +729,14 @@ ${ansi.bold("Options:")}
   -V, --verbose        Show debug output
 
 ${ansi.bold("Examples:")}
-  asm update                         ${ansi.dim("Update all outdated skills")}
-  asm update code-review             ${ansi.dim("Update a specific skill")}
-  asm update --yes                   ${ansi.dim("Skip confirmation prompts")}
-  asm update --json                  ${ansi.dim("Output as JSON")}`);
+  xpasm update                         ${ansi.dim("Update all outdated skills")}
+  xpasm update code-review             ${ansi.dim("Update a specific skill")}
+  xpasm update --yes                   ${ansi.dim("Skip confirmation prompts")}
+  xpasm update --json                  ${ansi.dim("Output as JSON")}`);
 }
 
 function printConfigHelp() {
-  console.log(`${ansi.bold("Usage:")} asm config <subcommand>
+  console.log(`${ansi.bold("Usage:")} xpasm config <subcommand>
 
 Manage configuration. Config is stored at ~/.config/agent-skill-manager/.
 
@@ -750,9 +750,9 @@ ${ansi.bold("Options:")}
   -V, --verbose      Show debug output
 
 ${ansi.bold("Examples:")}
-  asm config show                   ${ansi.dim("View current config")}
-  asm config edit                   ${ansi.dim("Edit in $EDITOR")}
-  asm config reset -y               ${ansi.dim("Reset without confirmation")}`);
+  xpasm config show                   ${ansi.dim("View current config")}
+  xpasm config edit                   ${ansi.dim("Edit in $EDITOR")}
+  xpasm config reset -y               ${ansi.dim("Reset without confirmation")}`);
 }
 
 // ─── Command Handlers ───────────────────────────────────────────────────────
@@ -806,15 +806,15 @@ async function cmdList(args: ParsedArgs) {
     }
     console.log(output);
   } else if (args.flags.summary) {
-    // `asm list --summary` — print just the compact summary, no table.
+    // `xpasm list --summary` — print just the compact summary, no table.
     console.log(formatListSummary(sorted));
   } else if (args.flags.groupBy) {
-    // `asm list --group-by <axis>` — rows grouped under category headers.
+    // `xpasm list --group-by <axis>` — rows grouped under category headers.
     const { skills: limited, hint } = applyListLimit(sorted, args.flags.limit);
     console.log(formatGroupByTable(limited, args.flags.groupBy));
     if (hint) console.log(hint);
   } else if (args.flags.compact) {
-    // `asm list --compact` — one-line-per-skill dense view.
+    // `xpasm list --compact` — one-line-per-skill dense view.
     const { skills: limited, hint } = applyListLimit(sorted, args.flags.limit);
     console.log(formatCompactTable(limited));
     if (hint) console.log(hint);
@@ -859,7 +859,7 @@ async function cmdSearch(args: ParsedArgs) {
       process.exit(2);
     }
     error("Missing required argument: <query>");
-    console.error(`Run "asm search --help" for usage.`);
+    console.error(`Run "xpasm search --help" for usage.`);
     process.exit(2);
   }
 
@@ -930,7 +930,7 @@ async function cmdSearch(args: ParsedArgs) {
       description: r.skill.description,
       version: r.skill.version,
       repo: `${r.repo.owner}/${r.repo.repo}`,
-      installCommand: `asm install ${r.skill.installUrl}`,
+      installCommand: `xpasm install ${r.skill.installUrl}`,
       status: "available" as const,
     }));
     console.log(formatJSON([...installed, ...available]));
@@ -943,7 +943,7 @@ async function cmdSearch(args: ParsedArgs) {
   if (!hasInstalled && !hasAvailable) {
     console.error(`No skills matching "${query}".`);
     console.error(
-      ansi.dim("Try ingesting more repos with: asm index ingest <repo>"),
+      ansi.dim("Try ingesting more repos with: xpasm index ingest <repo>"),
     );
     return;
   }
@@ -983,7 +983,7 @@ async function cmdInspect(args: ParsedArgs) {
   const skillName = args.subcommand;
   if (!skillName) {
     error("Missing required argument: <skill-name>");
-    console.error(`Run "asm inspect --help" for usage.`);
+    console.error(`Run "xpasm inspect --help" for usage.`);
     process.exit(2);
   }
 
@@ -995,7 +995,7 @@ async function cmdInspect(args: ParsedArgs) {
     error(`Skill "${skillName}" not found.`);
     console.error(
       ansi.dim(
-        `Try ${ansi.bold("asm list")} to see all skills or ${ansi.bold(`asm search "${skillName}"`)} to search.`,
+        `Try ${ansi.bold("xpasm list")} to see all skills or ${ansi.bold(`xpasm search "${skillName}"`)} to search.`,
       ),
     );
     process.exit(1);
@@ -1019,7 +1019,7 @@ async function cmdUninstall(args: ParsedArgs) {
   const skillName = args.subcommand;
   if (!skillName) {
     error("Missing required argument: <skill-name>");
-    console.error(`Run "asm uninstall --help" for usage.`);
+    console.error(`Run "xpasm uninstall --help" for usage.`);
     process.exit(2);
   }
 
@@ -1197,7 +1197,7 @@ async function cmdAuditSecurity(args: ParsedArgs, startTime: number) {
       process.exit(2);
     }
     error(
-      "Missing target. Provide a skill name, GitHub source, or use --all.\nUsage: asm audit security <name|github:owner/repo> [--all]",
+      "Missing target. Provide a skill name, GitHub source, or use --all.\nUsage: xpasm audit security <name|github:owner/repo> [--all]",
     );
     process.exit(2);
   } else if (
@@ -1287,7 +1287,7 @@ async function cmdAuditSecuritySource(
 
     if (source.isLocal) {
       throw new Error(
-        "Local paths are not supported for remote security audits. Use: asm audit security <installed-skill-name>",
+        "Local paths are not supported for remote security audits. Use: xpasm audit security <installed-skill-name>",
       );
     }
 
@@ -1369,7 +1369,7 @@ async function cmdAuditSecurityInstalled(
       process.exit(1);
     }
     error(
-      `Skill "${target}" not found. Use "asm list" to see installed skills.`,
+      `Skill "${target}" not found. Use "xpasm list" to see installed skills.`,
     );
     process.exit(1);
   }
@@ -1405,7 +1405,7 @@ async function cmdConfig(args: ParsedArgs) {
 
   if (!sub) {
     error("Missing subcommand. Use: show, path, reset, or edit.");
-    console.error(`Run "asm config --help" for usage.`);
+    console.error(`Run "xpasm config --help" for usage.`);
     process.exit(2);
   }
 
@@ -1467,7 +1467,7 @@ async function cmdConfig(args: ParsedArgs) {
 }
 
 function printInstallHelp() {
-  console.log(`${ansi.bold("Usage:")} asm install <source> [options]
+  console.log(`${ansi.bold("Usage:")} xpasm install <source> [options]
 
 Install a skill from a GitHub repository, the curated registry, or a local path.
 
@@ -1507,38 +1507,38 @@ ${ansi.bold("Options:")}
   -V, --verbose          Show debug output
 
 ${ansi.bold("Registry (bare name):")}
-  asm install code-review                  ${ansi.dim("(resolve from registry)")}
-  asm install luongnv89/code-review        ${ansi.dim("(scoped name, no ambiguity)")}
-  asm install code-review --no-cache       ${ansi.dim("(force fresh registry fetch)")}
+  xpasm install code-review                  ${ansi.dim("(resolve from registry)")}
+  xpasm install luongnv89/code-review        ${ansi.dim("(scoped name, no ambiguity)")}
+  xpasm install code-review --no-cache       ${ansi.dim("(force fresh registry fetch)")}
 
 ${ansi.bold("Local folder:")}
-  asm install ./my-skill                   ${ansi.dim("(relative path)")}
-  asm install /home/user/skills/my-skill   ${ansi.dim("(absolute path)")}
-  asm install ~/skills/my-skill            ${ansi.dim("(home-relative path)")}
-  asm install ../other-project/skill       ${ansi.dim("(parent-relative path)")}
-  asm install ./skills-dir --all           ${ansi.dim("(all skills in directory)")}
+  xpasm install ./my-skill                   ${ansi.dim("(relative path)")}
+  xpasm install /home/user/skills/my-skill   ${ansi.dim("(absolute path)")}
+  xpasm install ~/skills/my-skill            ${ansi.dim("(home-relative path)")}
+  xpasm install ../other-project/skill       ${ansi.dim("(parent-relative path)")}
+  xpasm install ./skills-dir --all           ${ansi.dim("(all skills in directory)")}
 
 ${ansi.bold("Single-skill repo:")}
-  asm install github:user/my-skill
-  asm install github:user/my-skill#v1.0.0 -p claude
-  asm install https://github.com/user/my-skill
-  asm install github:user/my-skill -p all    ${ansi.dim("(install to all tools)")}
-  asm install github:user/private-skill -t ssh  ${ansi.dim("(clone via SSH)")}
+  xpasm install github:user/my-skill
+  xpasm install github:user/my-skill#v1.0.0 -p claude
+  xpasm install https://github.com/user/my-skill
+  xpasm install github:user/my-skill -p all    ${ansi.dim("(install to all tools)")}
+  xpasm install github:user/private-skill -t ssh  ${ansi.dim("(clone via SSH)")}
 
 ${ansi.bold("Multi-skill repo:")}
-  asm install github:user/skills --path skills/code-review
-  asm install github:user/skills --all -p claude -y
-  asm install github:user/skills --all -p all -y  ${ansi.dim("(all skills, all tools)")}
-  asm install https://github.com/user/skills --all
-  asm install github:user/skills              ${ansi.dim("(interactive picker)")}
+  xpasm install github:user/skills --path skills/code-review
+  xpasm install github:user/skills --all -p claude -y
+  xpasm install github:user/skills --all -p all -y  ${ansi.dim("(all skills, all tools)")}
+  xpasm install https://github.com/user/skills --all
+  xpasm install github:user/skills              ${ansi.dim("(interactive picker)")}
 
 ${ansi.bold("Subfolder URL:")}
-  asm install https://github.com/user/skills/tree/main/skills/agent-config
-  asm install github:user/skills#main:skills/agent-config
+  xpasm install https://github.com/user/skills/tree/main/skills/agent-config
+  xpasm install github:user/skills#main:skills/agent-config
 
 ${ansi.bold("Vercel skills CLI:")}
-  asm install github:user/skills --method vercel --skill my-skill
-  asm install https://github.com/user/skills -m vercel --skill my-skill -y
+  xpasm install github:user/skills --method vercel --skill my-skill
+  xpasm install https://github.com/user/skills -m vercel --skill my-skill -y
   ${ansi.dim("Delegates to npx skills add for Vercel tracking, then registers in asm")}`);
 }
 
@@ -1760,7 +1760,7 @@ async function cmdInstall(args: ParsedArgs) {
   let sourceStr = args.subcommand;
   if (!sourceStr) {
     error("Missing required argument: <source>");
-    console.error(`Run "asm install --help" for usage.`);
+    console.error(`Run "xpasm install --help" for usage.`);
     process.exit(2);
   }
 
@@ -1823,7 +1823,7 @@ async function cmdInstall(args: ParsedArgs) {
 
         if (!process.stdin.isTTY) {
           error(
-            `Ambiguous skill name "${sourceStr}". Use a scoped name: asm install author/name`,
+            `Ambiguous skill name "${sourceStr}". Use a scoped name: xpasm install author/name`,
           );
           process.exit(2);
         }
@@ -1918,7 +1918,7 @@ async function cmdInstall(args: ParsedArgs) {
     }
 
     // Vercel method: delegate to npx skills add and then continue with
-    // standard asm install to register in asm's local inventory
+    // standard xpasm install to register in asm's local inventory
     if (args.flags.method === "vercel") {
       console.info(stepHeader("Installing via Vercel skills CLI"));
       await checkNpxAvailable();
@@ -1938,13 +1938,13 @@ async function cmdInstall(args: ParsedArgs) {
       }
       console.info(`  ${ansi.green("✓")} Vercel skills CLI install completed`);
 
-      // Now continue with the standard asm install flow so the skill is
+      // Now continue with the standard xpasm install flow so the skill is
       // also tracked in asm's local inventory via the normal pipeline.
       // The --force flag is implicitly set since npx may have already
       // placed files that asm would see as a conflict.
       args.flags.force = true;
       console.info(
-        `  ${ansi.dim("Continuing with asm install to register in local inventory...")}`,
+        `  ${ansi.dim("Continuing with xpasm install to register in local inventory...")}`,
       );
     }
 
@@ -2417,7 +2417,7 @@ async function cmdInstall(args: ParsedArgs) {
 // ─── Export ─────────────────────────────────────────────────────────────────
 
 function printExportHelp() {
-  console.log(`${ansi.bold("Usage:")} asm export [options]
+  console.log(`${ansi.bold("Usage:")} xpasm export [options]
 
 Export skill inventory as a portable JSON manifest. Useful for backup,
 sharing, or scripting.
@@ -2428,9 +2428,9 @@ ${ansi.bold("Options:")}
   -V, --verbose      Show debug output
 
 ${ansi.bold("Examples:")}
-  asm export                        ${ansi.dim("Export all skills")}
-  asm export -s global              ${ansi.dim("Export global skills only")}
-  asm export > skills.json          ${ansi.dim("Save to file")}`);
+  xpasm export                        ${ansi.dim("Export all skills")}
+  xpasm export -s global              ${ansi.dim("Export global skills only")}
+  xpasm export > skills.json          ${ansi.dim("Save to file")}`);
 }
 
 async function cmdExport(args: ParsedArgs) {
@@ -2448,14 +2448,14 @@ async function cmdExport(args: ParsedArgs) {
 // ─── Import ─────────────────────────────────────────────────────────────────
 
 function printImportHelp() {
-  console.log(`${ansi.bold("Usage:")} asm import <file> [options]
+  console.log(`${ansi.bold("Usage:")} xpasm import <file> [options]
 
 Import skills from a previously exported JSON manifest. Recreates skill
 installations based on the manifest metadata.
 
 Skills that already exist at the target location are skipped unless --force
 is used. Skills whose source files cannot be found locally are reported as
-failed — install them first with "asm install".
+failed — install them first with "xpasm install".
 
 ${ansi.bold("Options:")}
   -s, --scope <s>    Filter: global, project, or both (default: both)
@@ -2466,11 +2466,11 @@ ${ansi.bold("Options:")}
   -V, --verbose      Show debug output
 
 ${ansi.bold("Examples:")}
-  asm import skills.json              ${ansi.dim("Import from manifest")}
-  asm import skills.json --force      ${ansi.dim("Overwrite existing skills")}
-  asm import skills.json -s global    ${ansi.dim("Import only global skills")}
-  asm export > backup.json            ${ansi.dim("Export first, then import later")}
-  asm import backup.json              ${ansi.dim("Restore from backup")}`);
+  xpasm import skills.json              ${ansi.dim("Import from manifest")}
+  xpasm import skills.json --force      ${ansi.dim("Overwrite existing skills")}
+  xpasm import skills.json -s global    ${ansi.dim("Import only global skills")}
+  xpasm export > backup.json            ${ansi.dim("Export first, then import later")}
+  xpasm import backup.json              ${ansi.dim("Restore from backup")}`);
 }
 
 async function cmdImport(args: ParsedArgs) {
@@ -2482,7 +2482,7 @@ async function cmdImport(args: ParsedArgs) {
   const filePath = args.subcommand;
   if (!filePath) {
     error("Missing required argument: <file>");
-    console.error(`Run "asm import --help" for usage.`);
+    console.error(`Run "xpasm import --help" for usage.`);
     process.exit(2);
   }
 
@@ -2591,7 +2591,7 @@ async function cmdImport(args: ParsedArgs) {
 // ─── Init ───────────────────────────────────────────────────────────────────
 
 function printInitHelp() {
-  console.log(`${ansi.bold("Usage:")} asm init <name> [options]
+  console.log(`${ansi.bold("Usage:")} xpasm init <name> [options]
 
 Scaffold a new skill directory with a SKILL.md template. Creates a
 ready-to-edit skill in the target tool's skill folder.
@@ -2604,9 +2604,9 @@ ${ansi.bold("Options:")}
   -V, --verbose          Show debug output
 
 ${ansi.bold("Examples:")}
-  asm init my-skill                 ${ansi.dim("Scaffold (interactive tool)")}
-  asm init my-skill -p claude       ${ansi.dim("Scaffold in Claude Code")}
-  asm init my-skill --path ./skills ${ansi.dim("Scaffold in custom directory")}`);
+  xpasm init my-skill                 ${ansi.dim("Scaffold (interactive tool)")}
+  xpasm init my-skill -p claude       ${ansi.dim("Scaffold in Claude Code")}
+  xpasm init my-skill --path ./skills ${ansi.dim("Scaffold in custom directory")}`);
 }
 
 async function cmdInit(args: ParsedArgs) {
@@ -2618,7 +2618,7 @@ async function cmdInit(args: ParsedArgs) {
   const name = args.subcommand;
   if (!name) {
     error("Missing required argument: <name>");
-    console.error(`Run "asm init --help" for usage.`);
+    console.error(`Run "xpasm init --help" for usage.`);
     process.exit(2);
   }
 
@@ -2676,7 +2676,7 @@ async function cmdInit(args: ParsedArgs) {
 // ─── Stats ──────────────────────────────────────────────────────────────────
 
 function printStatsHelp() {
-  console.log(`${ansi.bold("Usage:")} asm stats [options]
+  console.log(`${ansi.bold("Usage:")} xpasm stats [options]
 
 Show aggregate skill metrics with provider distribution charts,
 scope breakdown, disk usage, and duplicate summary.
@@ -2688,9 +2688,9 @@ ${ansi.bold("Options:")}
   -V, --verbose      Show debug output
 
 ${ansi.bold("Examples:")}
-  asm stats                         ${ansi.dim("Show full dashboard")}
-  asm stats -s global               ${ansi.dim("Global skills only")}
-  asm stats --json                  ${ansi.dim("Output raw data as JSON")}`);
+  xpasm stats                         ${ansi.dim("Show full dashboard")}
+  xpasm stats -s global               ${ansi.dim("Global skills only")}
+  xpasm stats --json                  ${ansi.dim("Output raw data as JSON")}`);
 }
 
 async function cmdStats(args: ParsedArgs) {
@@ -2726,10 +2726,10 @@ async function cmdStats(args: ParsedArgs) {
 // ─── Doctor ─────────────────────────────────────────────────────────────────
 
 function printDoctorHelp() {
-  console.log(`${ansi.bold("Usage:")} asm doctor [options]
+  console.log(`${ansi.bold("Usage:")} xpasm doctor [options]
 
 Run environment health checks and diagnostics. Validates all
-prerequisites for using asm — git, GitHub CLI, Node.js, config,
+prerequisites for using xpasm — git, GitHub CLI, Node.js, config,
 lock file, registry, installed skills, and disk space.
 
 ${ansi.bold("Options:")}
@@ -2739,9 +2739,9 @@ ${ansi.bold("Options:")}
   -V, --verbose        Show debug output
 
 ${ansi.bold("Examples:")}
-  asm doctor                        ${ansi.dim("Run all health checks")}
-  asm doctor --json                 ${ansi.dim("Output as JSON")}
-  asm doctor --machine              ${ansi.dim("Machine-readable v1 envelope output")}`);
+  xpasm doctor                        ${ansi.dim("Run all health checks")}
+  xpasm doctor --json                 ${ansi.dim("Output as JSON")}
+  xpasm doctor --machine              ${ansi.dim("Machine-readable v1 envelope output")}`);
 }
 
 async function cmdDoctor(args: ParsedArgs) {
@@ -2780,7 +2780,7 @@ async function cmdDoctor(args: ParsedArgs) {
 // ─── Eval ───────────────────────────────────────────────────────────────────
 
 function printEvalHelp() {
-  console.log(`${ansi.bold("Usage:")} asm eval <target> [options]
+  console.log(`${ansi.bold("Usage:")} xpasm eval <target> [options]
 
 Evaluate a skill's SKILL.md against best practices and produce a scored quality
 report with recommendations. Zero configuration — just point it at a skill
@@ -2807,16 +2807,16 @@ ${ansi.bold("Options:")}
   -V, --verbose        Show debug output
 
 ${ansi.bold("Examples:")}
-  asm eval ./my-skill                                ${ansi.dim("Score a single skill")}
-  asm eval ./skills/                                 ${ansi.dim("Batch-score every skill in the dir")}
-  asm eval github:mattpocock/skills:grill-me         ${ansi.dim("Fetch a remote skill and score it")}
-  asm eval github:mattpocock/skills                  ${ansi.dim("Batch-score a remote collection")}
-  asm eval https://github.com/mattpocock/skills/tree/main/grill-me
-  asm eval ./my-skill --json                         ${ansi.dim("Output report as JSON")}
-  asm eval ./my-skill --fix                          ${ansi.dim("Auto-fix deterministic issues")}
-  asm eval ./my-skill --fix --dry-run                ${ansi.dim("Preview fixes as diff")}
-  asm eval ./my-skill --machine                      ${ansi.dim("Machine-readable v1 envelope")}
-  asm eval-providers list                            ${ansi.dim("List registered eval providers")}`);
+  xpasm eval ./my-skill                                ${ansi.dim("Score a single skill")}
+  xpasm eval ./skills/                                 ${ansi.dim("Batch-score every skill in the dir")}
+  xpasm eval github:mattpocock/skills:grill-me         ${ansi.dim("Fetch a remote skill and score it")}
+  xpasm eval github:mattpocock/skills                  ${ansi.dim("Batch-score a remote collection")}
+  xpasm eval https://github.com/mattpocock/skills/tree/main/grill-me
+  xpasm eval ./my-skill --json                         ${ansi.dim("Output report as JSON")}
+  xpasm eval ./my-skill --fix                          ${ansi.dim("Auto-fix deterministic issues")}
+  xpasm eval ./my-skill --fix --dry-run                ${ansi.dim("Preview fixes as diff")}
+  xpasm eval ./my-skill --machine                      ${ansi.dim("Machine-readable v1 envelope")}
+  xpasm eval-providers list                            ${ansi.dim("List registered eval providers")}`);
 }
 
 /**
@@ -2967,7 +2967,7 @@ async function cmdEval(args: ParsedArgs) {
       process.exit(2);
     }
     error("Missing required argument: <skill-path>");
-    console.error(`Run "asm eval --help" for usage.`);
+    console.error(`Run "xpasm eval --help" for usage.`);
     process.exit(2);
   }
 
@@ -2981,7 +2981,7 @@ async function cmdEval(args: ParsedArgs) {
   if (args.flags.fix) {
     if (looksLikeGithubInput(rawInput)) {
       const msg =
-        "--fix is only supported for local skill paths. Clone the repo first or run `asm install` to materialise it locally.";
+        "--fix is only supported for local skill paths. Clone the repo first or run `xpasm install` to materialise it locally.";
       if (args.flags.machine) {
         restoreConsole?.();
         console.log(
@@ -3263,9 +3263,9 @@ function printRemoteProvenance(provenance: EvalProvenance): void {
 // ─── Eval providers ─────────────────────────────────────────────────────────
 
 function printEvalProvidersHelp() {
-  console.log(`${ansi.bold("Usage:")} asm eval-providers <subcommand> [options]
+  console.log(`${ansi.bold("Usage:")} xpasm eval-providers <subcommand> [options]
 
-Manage evaluation providers registered with the ${ansi.bold("asm eval")} framework.
+Manage evaluation providers registered with the ${ansi.bold("xpasm eval")} framework.
 Providers implement the ${ansi.bold("EvalProvider")} contract (see src/eval/types.ts) and
 are resolved by id and semver range.
 
@@ -3278,8 +3278,8 @@ ${ansi.bold("Options:")}
   -V, --verbose        Show debug output
 
 ${ansi.bold("Examples:")}
-  asm eval-providers list              ${ansi.dim("Show registered providers")}
-  asm eval-providers list --json       ${ansi.dim("Machine-readable listing")}`);
+  xpasm eval-providers list              ${ansi.dim("Show registered providers")}
+  xpasm eval-providers list --json       ${ansi.dim("Machine-readable listing")}`);
 }
 
 async function cmdEvalProviders(args: ParsedArgs) {
@@ -3291,7 +3291,7 @@ async function cmdEvalProviders(args: ParsedArgs) {
   const subcommand = args.subcommand;
   if (!subcommand) {
     error("Missing subcommand. Use: list");
-    console.error(`Run "asm eval-providers --help" for usage.`);
+    console.error(`Run "xpasm eval-providers --help" for usage.`);
     process.exit(2);
   }
 
@@ -3350,7 +3350,7 @@ async function cmdEvalProviders(args: ParsedArgs) {
     }
     default:
       error(`Unknown eval-providers subcommand: "${subcommand}". Use: list`);
-      console.error(`Run "asm eval-providers --help" for usage.`);
+      console.error(`Run "xpasm eval-providers --help" for usage.`);
       process.exit(2);
   }
 }
@@ -3358,7 +3358,7 @@ async function cmdEvalProviders(args: ParsedArgs) {
 // ─── Link ───────────────────────────────────────────────────────────────────
 
 function printLinkHelp() {
-  console.log(`${ansi.bold("Usage:")} asm link <path> [<path2> ...] [options]
+  console.log(`${ansi.bold("Usage:")} xpasm link <path> [<path2> ...] [options]
 
 Symlink a local skill directory into an agent's skill folder. Useful
 for local development — changes to the source are reflected immediately.
@@ -3378,11 +3378,11 @@ ${ansi.bold("Options:")}
   -V, --verbose          Show debug output
 
 ${ansi.bold("Examples:")}
-  asm link ./my-skill                          ${ansi.dim("Link (interactive tool)")}
-  asm link ./my-skill -p claude                ${ansi.dim("Link to Claude Code")}
-  asm link ./my-skill --name alias             ${ansi.dim("Link with custom name")}
-  asm link ./my-skills-folder                  ${ansi.dim("Link all skills in folder")}
-  asm link ./skill1 ./skill2 ./skill3 -p claude ${ansi.dim("Link multiple skills at once")}`);
+  xpasm link ./my-skill                          ${ansi.dim("Link (interactive tool)")}
+  xpasm link ./my-skill -p claude                ${ansi.dim("Link to Claude Code")}
+  xpasm link ./my-skill --name alias             ${ansi.dim("Link with custom name")}
+  xpasm link ./my-skills-folder                  ${ansi.dim("Link all skills in folder")}
+  xpasm link ./skill1 ./skill2 ./skill3 -p claude ${ansi.dim("Link multiple skills at once")}`);
 }
 
 /**
@@ -3439,14 +3439,15 @@ async function linkSingleSkill(
   providerDir: string,
   linkName: string,
   force: boolean,
-): Promise<{ name: string; symlinkPath: string; targetPath: string }> {
+  strategy: import("./utils/types").InstallStrategy = "symlink",
+): Promise<{ name: string; symlinkPath: string; targetPath: string; method: "symlink" | "copy" }> {
   const { join: joinPath } = await import("path");
   const targetPath = joinPath(providerDir, linkName);
 
   const shouldForce = await confirmOverwriteIfNeeded(targetPath, force);
-  await createLink(absSourcePath, providerDir, linkName, shouldForce);
+  const method = await createLink(absSourcePath, providerDir, linkName, shouldForce, strategy);
 
-  return { name: linkName, symlinkPath: targetPath, targetPath: absSourcePath };
+  return { name: linkName, symlinkPath: targetPath, targetPath: absSourcePath, method };
 }
 
 async function cmdLink(args: ParsedArgs) {
@@ -3462,7 +3463,7 @@ async function cmdLink(args: ParsedArgs) {
 
   if (sourcePaths.length === 0) {
     error("Missing required argument: <path>");
-    console.error(`Run "asm link --help" for usage.`);
+    console.error(`Run "xpasm link --help" for usage.`);
     process.exit(2);
   }
 
@@ -3486,9 +3487,9 @@ async function cmdLink(args: ParsedArgs) {
     );
 
     const { resolveProviderPath } = await import("./config");
-    const providerDir = resolveProviderPath(
-      config.providers.find((p) => p.name === provider.name)!.global,
-    );
+    const resolvedProvider = config.providers.find((p) => p.name === provider.name)!;
+    const providerDir = resolveProviderPath(resolvedProvider.global);
+    const strategy = resolvedProvider.installStrategy || "symlink";
 
     const { resolve: resolvePath, basename } = await import("path");
 
@@ -3519,12 +3520,19 @@ async function cmdLink(args: ParsedArgs) {
             providerDir,
             linkName,
             !!args.flags.force,
+            strategy,
           );
           allResults.push(result);
           if (!args.flags.json) {
-            console.error(
-              ansi.green(`  Linked "${result.name}" -> ${result.targetPath}`),
-            );
+            if (result.method === "copy") {
+              console.error(
+                ansi.yellow(`  Copied "${result.name}" -> ${providerDir} (${provider.label} does not support symlinks; re-link after source changes)`),
+              );
+            } else {
+              console.error(
+                ansi.green(`  Linked "${result.name}" -> ${result.targetPath}`),
+              );
+            }
           }
         } catch (err: unknown) {
           const msg = err instanceof Error ? err.message : String(err);
@@ -3565,12 +3573,19 @@ async function cmdLink(args: ParsedArgs) {
               providerDir,
               skill.dirName,
               !!args.flags.force,
+              strategy,
             );
             allResults.push(result);
             if (!args.flags.json) {
-              console.error(
-                ansi.green(`  Linked "${result.name}" -> ${result.targetPath}`),
-              );
+              if (result.method === "copy") {
+                console.error(
+                  ansi.yellow(`  Copied "${result.name}" -> ${providerDir} (${provider.label} does not support symlinks; re-link after source changes)`),
+                );
+              } else {
+                console.error(
+                  ansi.green(`  Linked "${result.name}" -> ${result.targetPath}`),
+                );
+              }
             }
           } catch (err: unknown) {
             const msg = err instanceof Error ? err.message : String(err);
@@ -3661,9 +3676,9 @@ async function cmdLink(args: ParsedArgs) {
   );
 
   const { resolveProviderPath } = await import("./config");
-  const providerDir = resolveProviderPath(
-    config.providers.find((p) => p.name === provider.name)!.global,
-  );
+  const resolvedProvider = config.providers.find((p) => p.name === provider.name)!;
+  const providerDir = resolveProviderPath(resolvedProvider.global);
+  const strategy = resolvedProvider.installStrategy || "symlink";
 
   if (isSingleSkill) {
     // ── Single-skill mode (existing behavior) ──
@@ -3678,6 +3693,7 @@ async function cmdLink(args: ParsedArgs) {
         providerDir,
         linkName,
         !!args.flags.force,
+        strategy,
       );
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -3691,6 +3707,13 @@ async function cmdLink(args: ParsedArgs) {
 
     if (args.flags.json) {
       console.log(formatJSON({ success: true, ...result }));
+    } else if (result.method === "copy") {
+      console.error(
+        ansi.green(`Done! Copied "${result.name}" to ${result.symlinkPath}`),
+      );
+      console.error(
+        ansi.yellow(`  Note: ${provider.label} does not support symlinks. Source changes require re-linking.`),
+      );
     } else {
       console.error(
         ansi.green(`Done! Linked "${result.name}" -> ${result.targetPath}`),
@@ -3698,7 +3721,7 @@ async function cmdLink(args: ParsedArgs) {
       console.error(`  Symlink: ${result.symlinkPath}`);
       console.error(
         ansi.dim(
-          `  If you move or delete the source, run "asm uninstall ${result.name}" to clean up.`,
+          `  If you move or delete the source, run "xpasm uninstall ${result.name}" to clean up.`,
         ),
       );
     }
@@ -3749,12 +3772,19 @@ async function cmdLink(args: ParsedArgs) {
         providerDir,
         linkName,
         !!args.flags.force,
+        strategy,
       );
       results.push(result);
       if (!args.flags.json) {
-        console.error(
-          ansi.green(`  Linked "${result.name}" -> ${result.targetPath}`),
-        );
+        if (result.method === "copy") {
+          console.error(
+            ansi.yellow(`  Copied "${result.name}" -> ${providerDir} (${provider.label} does not support symlinks; re-link after source changes)`),
+          );
+        } else {
+          console.error(
+            ansi.green(`  Linked "${result.name}" -> ${result.targetPath}`),
+          );
+        }
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -3791,7 +3821,7 @@ async function cmdLink(args: ParsedArgs) {
 }
 
 function printIndexHelp() {
-  console.log(`${ansi.bold("Usage:")} asm index <subcommand> [options]
+  console.log(`${ansi.bold("Usage:")} xpasm index <subcommand> [options]
 
 Manage the skill index for searching available skills from indexed repos.
 
@@ -3810,12 +3840,12 @@ ${ansi.bold("Options:")}
   -V, --verbose    Show debug output
 
 ${ansi.bold("Examples:")}
-  asm index ingest github:obra/superpowers          ${ansi.dim("Index superpowers repo")}
-  asm index search code review                       ${ansi.dim("Search for skills")}
-  asm index search marketing --has license           ${ansi.dim("Only with license")}
-  asm index search "" --missing creator              ${ansi.dim("Skills missing creator")}
-  asm index list                                    ${ansi.dim("List indexed repos")}
-  asm index remove obra/superpowers                 ${ansi.dim("Remove from index")}`);
+  xpasm index ingest github:obra/superpowers          ${ansi.dim("Index superpowers repo")}
+  xpasm index search code review                       ${ansi.dim("Search for skills")}
+  xpasm index search marketing --has license           ${ansi.dim("Only with license")}
+  xpasm index search "" --missing creator              ${ansi.dim("Skills missing creator")}
+  xpasm index list                                    ${ansi.dim("List indexed repos")}
+  xpasm index remove obra/superpowers                 ${ansi.dim("Remove from index")}`);
 }
 
 async function cmdIndex(args: ParsedArgs) {
@@ -3828,7 +3858,7 @@ async function cmdIndex(args: ParsedArgs) {
 
   if (!subcommand) {
     error("Missing subcommand. Use: ingest, search, list, or remove");
-    console.error(`Run "asm index --help" for usage.`);
+    console.error(`Run "xpasm index --help" for usage.`);
     process.exit(2);
   }
 
@@ -3837,7 +3867,7 @@ async function cmdIndex(args: ParsedArgs) {
       const repo = args.positional[0];
       if (!repo) {
         error("Missing required argument: <repo>");
-        console.error(`Run "asm index --help" for usage.`);
+        console.error(`Run "xpasm index --help" for usage.`);
         process.exit(2);
       }
 
@@ -3880,7 +3910,7 @@ async function cmdIndex(args: ParsedArgs) {
         args.flags.missing.length === 0
       ) {
         error("Missing required argument: <query>");
-        console.error(`Run "asm index --help" for usage.`);
+        console.error(`Run "xpasm index --help" for usage.`);
         process.exit(2);
       }
 
@@ -3903,7 +3933,7 @@ async function cmdIndex(args: ParsedArgs) {
         } else {
           console.info("No skills found matching your query.");
           console.error(
-            ansi.dim("Try ingesting more repos with: asm index ingest <repo>"),
+            ansi.dim("Try ingesting more repos with: xpasm index ingest <repo>"),
           );
         }
         return;
@@ -3922,7 +3952,7 @@ async function cmdIndex(args: ParsedArgs) {
               allowedTools: r.skill.allowedTools || [],
               verified: r.skill.verified === true,
               installUrl: r.skill.installUrl,
-              installCommand: `asm install ${r.skill.installUrl}`,
+              installCommand: `xpasm install ${r.skill.installUrl}`,
               repo: `${r.repo.owner}/${r.repo.repo}`,
             })),
           ),
@@ -3946,7 +3976,7 @@ async function cmdIndex(args: ParsedArgs) {
             );
           }
           console.error(
-            `  ${ansi.green(`asm install ${result.skill.installUrl}`)}\n`,
+            `  ${ansi.green(`xpasm install ${result.skill.installUrl}`)}\n`,
           );
         }
       }
@@ -3961,7 +3991,7 @@ async function cmdIndex(args: ParsedArgs) {
           console.log(formatJSON([]));
         } else {
           console.info("No repositories indexed.");
-          console.error(ansi.dim("Add repos with: asm index ingest <repo>"));
+          console.error(ansi.dim("Add repos with: xpasm index ingest <repo>"));
         }
         return;
       }
@@ -3987,7 +4017,7 @@ async function cmdIndex(args: ParsedArgs) {
       const ownerRepo = args.positional[0];
       if (!ownerRepo) {
         error("Missing required argument: <owner/repo>");
-        console.error(`Run "asm index --help" for usage.`);
+        console.error(`Run "xpasm index --help" for usage.`);
         process.exit(2);
       }
 
@@ -4021,7 +4051,7 @@ async function cmdIndex(args: ParsedArgs) {
 
     default:
       error(`Unknown subcommand: "${subcommand}"`);
-      console.error(`Run "asm index --help" for usage.`);
+      console.error(`Run "xpasm index --help" for usage.`);
       process.exit(2);
   }
 }
@@ -4029,7 +4059,7 @@ async function cmdIndex(args: ParsedArgs) {
 // ─── Bundle ────────────────────────────────────────────────────────────────
 
 function printBundleHelp() {
-  console.log(`${ansi.bold("Usage:")} asm bundle <subcommand> [options]
+  console.log(`${ansi.bold("Usage:")} xpasm bundle <subcommand> [options]
 
 Create, install, and manage curated skill bundles. A bundle is a reusable
 recipe of skills for a particular workflow, domain, or project setup.
@@ -4053,19 +4083,19 @@ ${ansi.bold("Options:")}
   -V, --verbose        Show debug output
 
 ${ansi.bold("Examples:")}
-  asm bundle create my-workflow                ${ansi.dim("Create from installed skills")}
-  asm bundle install my-workflow               ${ansi.dim("Install a saved bundle")}
-  asm bundle install frontend-dev              ${ansi.dim("Install a pre-defined bundle")}
-  asm bundle install ./bundle.json             ${ansi.dim("Install from file")}
-  asm bundle list                              ${ansi.dim("Show all saved bundles")}
-  asm bundle list --predefined                 ${ansi.dim("List pre-defined bundles")}
-  asm bundle list --json                       ${ansi.dim("List bundles as JSON")}
-  asm bundle show my-workflow                  ${ansi.dim("Show bundle details")}
-  asm bundle remove my-workflow                ${ansi.dim("Remove a saved bundle")}
-  asm bundle modify my-workflow --add github:u/r  ${ansi.dim("Add a skill to bundle")}
-  asm bundle modify my-workflow --remove skill    ${ansi.dim("Remove a skill from bundle")}
-  asm bundle export my-workflow                  ${ansi.dim("Export to ./my-workflow.json")}
-  asm bundle export my-workflow out.json         ${ansi.dim("Export bundle to file")}`);
+  xpasm bundle create my-workflow                ${ansi.dim("Create from installed skills")}
+  xpasm bundle install my-workflow               ${ansi.dim("Install a saved bundle")}
+  xpasm bundle install frontend-dev              ${ansi.dim("Install a pre-defined bundle")}
+  xpasm bundle install ./bundle.json             ${ansi.dim("Install from file")}
+  xpasm bundle list                              ${ansi.dim("Show all saved bundles")}
+  xpasm bundle list --predefined                 ${ansi.dim("List pre-defined bundles")}
+  xpasm bundle list --json                       ${ansi.dim("List bundles as JSON")}
+  xpasm bundle show my-workflow                  ${ansi.dim("Show bundle details")}
+  xpasm bundle remove my-workflow                ${ansi.dim("Remove a saved bundle")}
+  xpasm bundle modify my-workflow --add github:u/r  ${ansi.dim("Add a skill to bundle")}
+  xpasm bundle modify my-workflow --remove skill    ${ansi.dim("Remove a skill from bundle")}
+  xpasm bundle export my-workflow                  ${ansi.dim("Export to ./my-workflow.json")}
+  xpasm bundle export my-workflow out.json         ${ansi.dim("Export bundle to file")}`);
 }
 
 async function cmdBundle(args: ParsedArgs) {
@@ -4080,7 +4110,7 @@ async function cmdBundle(args: ParsedArgs) {
     error(
       "Missing subcommand. Use: create, install, list, show, remove, modify, or export",
     );
-    console.error(`Run "asm bundle --help" for usage.`);
+    console.error(`Run "xpasm bundle --help" for usage.`);
     process.exit(2);
   }
 
@@ -4089,7 +4119,7 @@ async function cmdBundle(args: ParsedArgs) {
       const bundleName = args.positional[0];
       if (!bundleName) {
         error("Missing required argument: <name>");
-        console.error(`Usage: asm bundle create <name>`);
+        console.error(`Usage: xpasm bundle create <name>`);
         process.exit(2);
       }
 
@@ -4194,7 +4224,7 @@ async function cmdBundle(args: ParsedArgs) {
       const nameOrPath = args.positional[0];
       if (!nameOrPath) {
         error("Missing required argument: <name|file>");
-        console.error(`Usage: asm bundle install <name|file>`);
+        console.error(`Usage: xpasm bundle install <name|file>`);
         process.exit(2);
       }
 
@@ -4405,7 +4435,7 @@ async function cmdBundle(args: ParsedArgs) {
             }
           }
           console.error(
-            `\n${ansi.dim("Install a bundle with: asm bundle install <name>")}`,
+            `\n${ansi.dim("Install a bundle with: xpasm bundle install <name>")}`,
           );
         }
         return;
@@ -4418,10 +4448,10 @@ async function cmdBundle(args: ParsedArgs) {
           console.log("[]");
         } else {
           console.log("No bundles found.");
-          console.error(ansi.dim("Create one with: asm bundle create <name>"));
+          console.error(ansi.dim("Create one with: xpasm bundle create <name>"));
           console.error(
             ansi.dim(
-              "List pre-defined bundles with: asm bundle list --predefined",
+              "List pre-defined bundles with: xpasm bundle list --predefined",
             ),
           );
         }
@@ -4455,7 +4485,7 @@ async function cmdBundle(args: ParsedArgs) {
       const nameOrPath = args.positional[0];
       if (!nameOrPath) {
         error("Missing required argument: <name|file>");
-        console.error(`Usage: asm bundle show <name|file>`);
+        console.error(`Usage: xpasm bundle show <name|file>`);
         process.exit(2);
       }
 
@@ -4500,7 +4530,7 @@ async function cmdBundle(args: ParsedArgs) {
       const bundleName = args.positional[0];
       if (!bundleName) {
         error("Missing required argument: <name>");
-        console.error(`Usage: asm bundle remove <name>`);
+        console.error(`Usage: xpasm bundle remove <name>`);
         process.exit(2);
       }
 
@@ -4537,7 +4567,7 @@ async function cmdBundle(args: ParsedArgs) {
       if (!bundleName) {
         error("Missing required argument: <name>");
         console.error(
-          `Usage: asm bundle modify <name> [--add <installUrl>] [--remove <skillName>] [--description <desc>] [--author <author>] [--tags <tag,...>]`,
+          `Usage: xpasm bundle modify <name> [--add <installUrl>] [--remove <skillName>] [--description <desc>] [--author <author>] [--tags <tag,...>]`,
         );
         process.exit(2);
       }
@@ -4690,7 +4720,7 @@ async function cmdBundle(args: ParsedArgs) {
       const bundleName = args.positional[0];
       if (!bundleName) {
         error("Missing required argument: <name>");
-        console.error(`Usage: asm bundle export <name> [output-file]`);
+        console.error(`Usage: xpasm bundle export <name> [output-file]`);
         process.exit(2);
       }
 
@@ -4762,7 +4792,7 @@ async function cmdBundle(args: ParsedArgs) {
       error(
         `Unknown subcommand: "${subcommand}". Use: create, install, list, show, remove, modify, or export`,
       );
-      console.error(`Run "asm bundle --help" for usage.`);
+      console.error(`Run "xpasm bundle --help" for usage.`);
       process.exit(2);
   }
 }
@@ -5140,7 +5170,7 @@ export async function runCLI(argv: string[]): Promise<void> {
 
   // --version at top level
   if (args.flags.version) {
-    console.log(`asm ${VERSION_STRING}`);
+    console.log(`xpasm ${VERSION_STRING}`);
     const report = await buildShadowingReport();
     if (args.flags.verbose && report.resolved) {
       console.log(`  path: ${report.resolved.path}`);
@@ -5152,7 +5182,7 @@ export async function runCLI(argv: string[]): Promise<void> {
       console.error("");
       console.error(
         ansi.yellow(
-          `Warning: ${report.shadowed.length + 1} \`asm\` binaries on PATH — you may be running a shadowed install.`,
+          `Warning: ${report.shadowed.length + 1} \`xpasm\` binaries on PATH — you may be running a shadowed install.`,
         ),
       );
       console.error(`  resolved: ${report.resolved.path}`);
@@ -5245,7 +5275,7 @@ export async function runCLI(argv: string[]): Promise<void> {
       break;
     default:
       error(`Unknown command: "${args.command}"`);
-      console.error(`Run "asm --help" for usage.`);
+      console.error(`Run "xpasm --help" for usage.`);
       process.exit(2);
   }
 }

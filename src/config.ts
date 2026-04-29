@@ -42,27 +42,6 @@ const DEFAULT_PROVIDERS: ProviderConfig[] = [
     enabled: true,
   },
   {
-    name: "opencode",
-    label: "OpenCode",
-    global: "~/.config/opencode/skills",
-    project: ".opencode/skills",
-    enabled: true,
-  },
-  {
-    name: "openclaw",
-    label: "OpenClaw",
-    global: "~/.openclaw/skills",
-    project: ".openclaw/skills",
-    enabled: true,
-  },
-  {
-    name: "cursor",
-    label: "Cursor",
-    global: "~/.cursor/rules",
-    project: ".cursor/rules",
-    enabled: true,
-  },
-  {
     name: "copilot",
     label: "GitHub Copilot",
     global: "~/.github/instructions",
@@ -70,17 +49,18 @@ const DEFAULT_PROVIDERS: ProviderConfig[] = [
     enabled: true,
   },
   {
-    name: "windsurf",
-    label: "Windsurf",
-    global: "~/.windsurf/rules",
-    project: ".windsurf/rules",
+    name: "kiro",
+    label: "Kiro",
+    global: "~/.kiro/skills",
+    project: ".kiro/skills",
     enabled: true,
+    installStrategy: "copy",
   },
   {
-    name: "antigravity",
-    label: "Google Antigravity",
-    global: "~/.antigravity/skills",
-    project: ".antigravity/skills",
+    name: "qoder",
+    label: "Qoder",
+    global: "~/.qoder/skills",
+    project: ".qoder/skills",
     enabled: true,
   },
   {
@@ -88,14 +68,50 @@ const DEFAULT_PROVIDERS: ProviderConfig[] = [
     label: "Gemini CLI",
     global: "~/.gemini/skills",
     project: ".gemini/skills",
-    enabled: true,
+    enabled: false,
   },
+  {
+    name: "cursor",
+    label: "Cursor",
+    global: "~/.cursor/rules",
+    project: ".cursor/rules",
+    enabled: false,
+  },
+  {
+    name: "codebuddy",
+    label: "CodeBuddy",
+    global: "~/.codebuddy/skills",
+    project: ".codebuddy/skills",
+    enabled: false,
+  },
+  {
+    name: "trae",
+    label: "Trae",
+    global: "~/.trae/skills",
+    project: ".trae/skills",
+    enabled: false,
+  },
+  {
+    name: "windsurf",
+    label: "Windsurf",
+    global: "~/.windsurf/rules",
+    project: ".windsurf/rules",
+    enabled: false,
+  },
+  {
+    name: "antigravity",
+    label: "Google Antigravity",
+    global: "~/.antigravity/skills",
+    project: ".antigravity/skills",
+    enabled: false,
+  },
+  
   {
     name: "hermes",
     label: "Hermes",
     global: "~/.hermes/skills",
     project: ".hermes/skills",
-    enabled: true,
+    enabled: false,
   },
   // ── Remaining providers ──
   {
@@ -103,49 +119,63 @@ const DEFAULT_PROVIDERS: ProviderConfig[] = [
     label: "Cline",
     global: "~/Documents/Cline/Rules",
     project: ".clinerules",
-    enabled: true,
+    enabled: false,
   },
   {
     name: "roocode",
     label: "Roo Code",
     global: "~/.roo/rules",
     project: ".roo/rules",
-    enabled: true,
+    enabled: false,
   },
   {
     name: "continue",
     label: "Continue",
     global: "~/.continue/rules",
     project: ".continue/rules",
-    enabled: true,
+    enabled: false,
   },
   {
     name: "aider",
     label: "Aider",
     global: "~/.aider/skills",
     project: ".aider/skills",
-    enabled: true,
+    enabled: false,
   },
   {
     name: "zed",
     label: "Zed",
     global: "~/.config/zed/prompt_overrides",
     project: ".zed/rules",
-    enabled: true,
+    enabled: false,
   },
   {
     name: "augment",
     label: "Augment",
     global: "~/.augment/rules",
     project: ".augment/rules",
-    enabled: true,
+    enabled: false,
   },
   {
     name: "amp",
     label: "Amp",
     global: "~/.amp/skills",
     project: ".amp/skills",
-    enabled: true,
+    enabled: false,
+  },
+  {
+    name: "opencode",
+    label: "OpenCode",
+    global: "~/.config/opencode/skills",
+    project: ".opencode/skills",
+    enabled: false,
+  },
+  {
+    name: "openclaw",
+    label: "OpenClaw",
+    global: "~/.openclaw/skills",
+    project: ".openclaw/skills",
+    enabled: false,
   },
 ];
 
@@ -203,6 +233,22 @@ export function resolveProviderPath(pathTemplate: string): string {
 function mergeWithDefaults(config: Partial<AppConfig>): AppConfig {
   const defaults = getDefaultConfig();
   const providers = config.providers || [];
+
+  // Build a map of default providers for quick lookup
+  const defaultsByName = new Map(defaults.providers.map((p) => [p.name, p]));
+
+  // Merge new default fields into existing providers (e.g. installStrategy)
+  for (const provider of providers) {
+    const defaultProvider = defaultsByName.get(provider.name);
+    if (defaultProvider) {
+      if (
+        provider.installStrategy === undefined &&
+        defaultProvider.installStrategy !== undefined
+      ) {
+        provider.installStrategy = defaultProvider.installStrategy;
+      }
+    }
+  }
 
   // Add any new default providers that don't exist in the saved config
   const existingNames = new Set(providers.map((p) => p.name));
